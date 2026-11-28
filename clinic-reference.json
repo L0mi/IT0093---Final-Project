@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "General Consultation Form",
+    "category": "Documentation Template",
+    "descriptionText": "Reference checklist for a general consultation. Contains no patient information.",
+    "updatedAt": "2026-11-28T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "SOAP Documentation Reminder",
+    "category": "Workflow Reference",
+    "descriptionText": "Complete all four SOAP sections and obtain physician approval before finalizing a note.",
+    "updatedAt": "2026-11-28T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "title": "Fictional Data Only",
+    "category": "Clinic Announcement",
+    "descriptionText": "This educational prototype must use fictional or properly de-identified demonstration records.",
+    "updatedAt": "2026-11-28T00:00:00Z"
+  }
+]

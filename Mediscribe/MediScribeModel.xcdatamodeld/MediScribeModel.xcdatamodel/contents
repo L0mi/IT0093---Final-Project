@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23000" systemVersion="24A335" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Attachment" representedClassName="Attachment" syncable="YES" codeGenerationType="none">
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fileName" attributeType="String"/>
+        <attribute name="filePath" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <relationship name="patient" maxCount="1" deletionRule="Nullify" destinationEntity="Patient" inverseName="attachments" inverseEntity="Patient"/>
+    </entity>
+    <entity name="Consultation" representedClassName="Consultation" syncable="YES" codeGenerationType="none">
+        <attribute name="audioFilePath" optional="YES" attributeType="String"/>
+        <attribute name="branch" attributeType="String"/>
+        <attribute name="consentGiven" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="consultationDate" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="physicianName" attributeType="String"/>
+        <attribute name="status" attributeType="String"/>
+        <attribute name="transcript" attributeType="String"/>
+        <relationship name="patient" maxCount="1" deletionRule="Nullify" destinationEntity="Patient" inverseName="consultations" inverseEntity="Patient"/>
+        <relationship name="referrals" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Referral" inverseName="consultation" inverseEntity="Referral"/>
+        <relationship name="soapNote" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="SOAPNote" inverseName="consultation" inverseEntity="SOAPNote"/>
+    </entity>
+    <entity name="NoteRevision" representedClassName="NoteRevision" syncable="YES" codeGenerationType="none">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="previousContent" attributeType="String"/>
+        <attribute name="revisedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="revisedContent" attributeType="String"/>
+        <attribute name="revisionNumber" attributeType="Integer 32" usesScalarValueType="YES"/>
+        <attribute name="revisionReason" attributeType="String"/>
+        <relationship name="note" maxCount="1" deletionRule="Nullify" destinationEntity="SOAPNote" inverseName="revisions" inverseEntity="SOAPNote"/>
+    </entity>
+    <entity name="Patient" representedClassName="Patient" syncable="YES" codeGenerationType="none">
+        <attribute name="branch" attributeType="String"/>
+        <attribute name="contactNumber" attributeType="String"/>
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="dateOfBirth" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fullName" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isActive" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="patientIdentifier" attributeType="String"/>
+        <attribute name="photoPath" optional="YES" attributeType="String"/>
+        <attribute name="sex" attributeType="String"/>
+        <relationship name="attachments" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Attachment" inverseName="patient" inverseEntity="Attachment"/>
+        <relationship name="consultations" optional="YES" toMany="YES" deletionRule="Deny" destinationEntity="Consultation" inverseName="patient" inverseEntity="Consultation"/>
+        <relationship name="referrals" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Referral" inverseName="patient" inverseEntity="Referral"/>
+    </entity>
+    <entity name="Referral" representedClassName="Referral" syncable="YES" codeGenerationType="none">
+        <attribute name="createdAt" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="originatingBranch" attributeType="String"/>
+        <attribute name="reason" attributeType="String"/>
+        <attribute name="receivingBranch" attributeType="String"/>
+        <attribute name="receivingPhysician" attributeType="String"/>
+        <attribute name="status" attributeType="String"/>
+        <relationship name="consultation" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Consultation" inverseName="referrals" inverseEntity="Consultation"/>
+        <relationship name="patient" maxCount="1" deletionRule="Nullify" destinationEntity="Patient" inverseName="referrals" inverseEntity="Patient"/>
+    </entity>
+    <entity name="SOAPNote" representedClassName="SOAPNote" syncable="YES" codeGenerationType="none">
+        <attribute name="approvedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="assessment" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="objective" attributeType="String"/>
+        <attribute name="plan" attributeType="String"/>
+        <attribute name="status" attributeType="String"/>
+        <attribute name="subjective" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="consultation" maxCount="1" deletionRule="Nullify" destinationEntity="Consultation" inverseName="soapNote" inverseEntity="Consultation"/>
+        <relationship name="revisions" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="NoteRevision" inverseName="note" inverseEntity="NoteRevision"/>
+    </entity>
+    <entity name="SyncRecord" representedClassName="SyncRecord" syncable="YES" codeGenerationType="none">
+        <attribute name="category" attributeType="String"/>
+        <attribute name="descriptionText" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="remoteID" attributeType="String"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" usesScalarValueType="NO"/>
+        <uniquenessConstraints><uniquenessConstraint><constraint value="remoteID"/></uniquenessConstraint></uniquenessConstraints>
+    </entity>
+    <elements>
+        <element name="Patient" positionX="-72" positionY="-18" width="128" height="224"/>
+        <element name="Consultation" positionX="135" positionY="-18" width="128" height="224"/>
+        <element name="SOAPNote" positionX="342" positionY="-18" width="128" height="194"/>
+        <element name="NoteRevision" positionX="549" positionY="-18" width="128" height="164"/>
+        <element name="Referral" positionX="135" positionY="270" width="128" height="194"/>
+        <element name="Attachment" positionX="-72" positionY="270" width="128" height="119"/>
+        <element name="SyncRecord" positionX="342" positionY="270" width="128" height="134"/>
+    </elements>
+</model>

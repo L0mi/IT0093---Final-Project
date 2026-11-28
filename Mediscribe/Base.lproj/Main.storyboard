@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23000" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TAB-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23000"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="SCN-TAB">
+            <objects>
+                <tabBarController id="TAB-001" customClass="MainTabBarController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" id="TAB-BAR"/>
+                    <connections>
+                        <segue destination="NAV-HOME" kind="relationship" relationship="viewControllers" id="SEG-HOME"/>
+                        <segue destination="NAV-PAT" kind="relationship" relationship="viewControllers" id="SEG-PAT"/>
+                        <segue destination="NAV-CON" kind="relationship" relationship="viewControllers" id="SEG-CON"/>
+                        <segue destination="NAV-MORE" kind="relationship" relationship="viewControllers" id="SEG-MORE"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-TAB" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-NH">
+            <objects>
+                <navigationController id="NAV-HOME" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="ITEM-HOME"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="BAR-HOME"/>
+                    <connections><segue destination="VC-HOME" kind="relationship" relationship="rootViewController" id="ROOT-HOME"/></connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-NH" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-HOME">
+            <objects>
+                <viewController id="VC-HOME" customClass="HomeViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="VIEW-HOME"><rect key="frame" x="0.0" y="0.0" width="393" height="852"/><subviews><label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Welcome" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="LBL-WELCOME"><fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/><nil key="textColor"/><nil key="highlightedColor"/></label></subviews><viewLayoutGuide key="safeArea" id="SAFE-HOME"/></view>
+                    <navigationItem key="navigationItem" id="NI-HOME"/>
+                    <connections><outlet property="welcomeLabel" destination="LBL-WELCOME" id="OUT-WELCOME"/></connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-HOME" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-NP">
+            <objects>
+                <navigationController id="NAV-PAT" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Patients" image="person.2.fill" catalog="system" id="ITEM-PAT"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="BAR-PAT"/>
+                    <connections><segue destination="VC-PAT" kind="relationship" relationship="rootViewController" id="ROOT-PAT"/></connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-NP" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-PAT">
+            <objects>
+                <tableViewController id="VC-PAT" customClass="PatientsViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="-1" id="TABLE-PAT">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/><color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <connections><outlet property="dataSource" destination="VC-PAT" id="DS-PAT"/><outlet property="delegate" destination="VC-PAT" id="DEL-PAT"/></connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="NI-PAT"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-PAT" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-NC">
+            <objects>
+                <navigationController id="NAV-CON" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Consultations" image="text.document.fill" catalog="system" id="ITEM-CON"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="BAR-CON"/>
+                    <connections><segue destination="VC-CON" kind="relationship" relationship="rootViewController" id="ROOT-CON"/></connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-NC" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-CON">
+            <objects>
+                <tableViewController id="VC-CON" customClass="ConsultationsViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="-1" id="TABLE-CON">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/><color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <connections><outlet property="dataSource" destination="VC-CON" id="DS-CON"/><outlet property="delegate" destination="VC-CON" id="DEL-CON"/></connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="NI-CON"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-CON" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-NM">
+            <objects>
+                <navigationController id="NAV-MORE" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="More" image="ellipsis.circle.fill" catalog="system" id="ITEM-MORE"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="BAR-MORE"/>
+                    <connections><segue destination="VC-MORE" kind="relationship" relationship="rootViewController" id="ROOT-MORE"/></connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-NM" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-MORE">
+            <objects>
+                <tableViewController id="VC-MORE" customClass="MoreViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" sectionFooterHeight="-1" id="TABLE-MORE">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/><color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <connections><outlet property="dataSource" destination="VC-MORE" id="DS-MORE"/><outlet property="delegate" destination="VC-MORE" id="DEL-MORE"/></connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="NI-MORE"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-MORE" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-ADD">
+            <objects>
+                <viewController storyboardIdentifier="AddPatientViewController" id="VC-ADD" customClass="AddPatientViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="VIEW-ADD"><rect key="frame" x="0.0" y="0.0" width="393" height="852"/><subviews><textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Full name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="TF-NAME"><fontDescription key="fontDescription" type="system" pointSize="14"/><textInputTraits key="textInputTraits"/></textField><button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BTN-SAVE-PATIENT"><rect key="frame" x="0.0" y="0.0" width="120" height="44"/><state key="normal" title="Review and Save"/><connections><action selector="saveTapped" destination="VC-ADD" eventType="touchUpInside" id="ACT-SAVE-PATIENT"/></connections></button></subviews><viewLayoutGuide key="safeArea" id="SAFE-ADD"/></view>
+                    <navigationItem key="navigationItem" id="NI-ADD"/>
+                    <connections><outlet property="fullNameOutlet" destination="TF-NAME" id="OUT-NAME"/><outlet property="saveButtonOutlet" destination="BTN-SAVE-PATIENT" id="OUT-SAVE-PATIENT"/><segue destination="VC-PREVIEW" kind="show" identifier="showPatientPreview" id="SEG-PREVIEW"/></connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-ADD" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-PREVIEW">
+            <objects>
+                <viewController storyboardIdentifier="PatientPreviewViewController" id="VC-PREVIEW" customClass="PatientPreviewViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="VIEW-PREVIEW"><rect key="frame" x="0.0" y="0.0" width="393" height="852"/><viewLayoutGuide key="safeArea" id="SAFE-PREVIEW"/></view>
+                    <navigationItem key="navigationItem" id="NI-PREVIEW"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-PREVIEW" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="SCN-NEWCON">
+            <objects>
+                <viewController storyboardIdentifier="NewConsultationViewController" id="VC-NEWCON" customClass="NewConsultationViewController" customModule="Mediscribe" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="VIEW-NEWCON"><rect key="frame" x="0.0" y="0.0" width="393" height="852"/><viewLayoutGuide key="safeArea" id="SAFE-NEWCON"/></view>
+                    <navigationItem key="navigationItem" id="NI-NEWCON"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FR-NEWCON" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="text.document.fill" catalog="system" width="128" height="128"/>
+        <image name="ellipsis.circle.fill" catalog="system" width="128" height="121"/>
+        <image name="house.fill" catalog="system" width="128" height="113"/>
+        <image name="person.2.fill" catalog="system" width="128" height="84"/>
+        <systemColor name="systemBackgroundColor"><color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/></systemColor>
+        <systemColor name="systemGroupedBackgroundColor"><color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></systemColor>
+    </resources>
+</document>
